@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f2147">
+<meta name="description" content="Celebrate your contributions to the Kubeflow open source community.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kubeflow Yearbook">
+<meta property="og:description" content="Discover your year of open source contributions, achievements and collaborations.">
+<meta property="og:url" content="__YEARBOOK_BASE_URL__">
+<meta property="og:image" content="__YEARBOOK_BASE_URL__assets/yearbook-social.png">
+<meta property="og:image:secure_url" content="__YEARBOOK_BASE_URL__assets/yearbook-social.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kubeflow Yearbook — Every contributor belongs.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Kubeflow Yearbook">
+<meta name="twitter:description" content="Discover your year of open source contributions, achievements and collaborations.">
+<meta name="twitter:image" content="__YEARBOOK_BASE_URL__assets/yearbook-social.png">
+<meta name="twitter:image:alt" content="Kubeflow Yearbook — Every contributor belongs.">
+<title>Kubeflow Yearbook</title><link rel="stylesheet" href="style.css?v=13aea1848d91">
+<script defer src="poster.js"></script><script defer src="share.js?v=859c7927e585"></script><script defer src="app.js?v=cbb1f0a132cf"></script>
+</head>
+<body>
+<header class="mast"><a class="brand" href="#top"><span class="wordmark">kubeflow</span><span class="brand-sub">Yearbook</span></a><nav aria-label="Page sections"><a href="#community">Community</a><a href="#recognition">Hall of fame</a><a href="#history">Past editions</a><a href="https://www.kubeflow.org/" rel="noopener">Kubeflow website ↗</a></nav></header>
+<main id="top">
+<section class="hero">
+ <div class="hero-content">
+  <div class="edition" id="edition">Kubeflow community · annual edition</div>
+  <h1><span id="hero-year">Your year</span><br><em>built together.</em></h1>
+  <p class="project-affiliation"><a href="https://www.cncf.io/projects/kubeflow/" rel="noopener">A CNCF Project</a></p><p class="intro">Behind every line of code is a person. Discover what you built, who you met, and the difference you made.</p>
+  <form id="lookup"><label for="handle">Your GitHub handle</label><div class="input-row"><div class="handle-wrap"><span aria-hidden="true">@</span><input id="handle" placeholder="octocat" autocomplete="off" spellcheck="false" required></div><button class="primary" type="submit" id="unwrap">Unwrap my year <span>↗</span></button></div></form>
+  <p id="lookup-status" class="status" role="status">Loading the edition…</p>
+ </div>
+ <div class="hero-art" aria-label="An abstract illustration of contributions connecting into a shared architecture">
+  <div class="orbit orbit-1"></div><div class="orbit orbit-2"></div><div class="orbit orbit-3"></div>
+  <div class="art-paper"><span>THE OPEN AI PLATFORM YEARBOOK</span><span class="art-stamp wordmark" aria-label="Kubeflow">kubeflow</span><strong>Every<br>contributor<br><i>belongs.</i></strong><div class="art-footer"><span>KUBEFLOW COMMUNITY</span><span>01 — ∞</span></div></div>
+  <div class="art-star">✳</div>
+ </div>
+</section>
+<section class="result section" id="result" hidden aria-labelledby="result-title">
+ <div class="section-heading"><div><div class="eyebrow">Your edition</div><h2 id="result-title">Your story</h2><p id="result-summary"></p></div></div>
+ <div class="result-grid"><div class="poster-frame"><canvas id="poster" width="1080" height="1350" role="img" aria-label="Personal contribution poster"></canvas></div><aside class="result-aside"><h3>Take your story with you.</h3><p>Celebrate your contribution with a high-resolution, LinkedIn-ready poster. <a href="https://www.cncf.io/projects/kubeflow/" target="_blank" rel="noopener noreferrer">Explore Kubeflow on CNCF ↗</a></p><button id="download" class="primary" type="button" disabled>Download PNG <span>↓</span></button><a id="linkedin-share" class="primary linkedin-share" target="_blank" rel="noopener noreferrer" aria-disabled="true" tabindex="-1">Share on LinkedIn <span aria-hidden="true">↗</span></a><p class="small share-help">Attach your downloaded PNG using LinkedIn’s photo icon.</p><p class="status" id="share-status" role="status"></p><h4 class="achievement-heading">Your achievements</h4><div id="badge-list" class="badge-list"></div><p class="small"><a href="#achievement-catalog">How achievements are awarded</a></p><p class="small" id="poster-note">1080 × 1350 · PNG</p></aside></div>
+</section>
+<section class="section community" id="community">
+ <div class="section-heading"><div><div class="eyebrow">A community, not just code</div><h2>Our year together.</h2></div><p id="scope">Public Kubeflow repositories</p></div>
+ <div class="numbers" id="numbers" aria-live="polite"><p>Loading community data…</p></div>
+ <div class="class-heading"><h3 id="class-title">New contributors</h3><p>Every first contribution deserves a welcome.</p></div><div class="class-grid" id="newcomers"></div>
+</section>
+<section class="section recognition" id="recognition">
+ <div class="section-heading"><div><div class="eyebrow">With gratitude</div><h2>Hall of fame.</h2></div><p>Recognizing code and review contributions separately.</p></div>
+ <div class="leader-grid"><div><h3>Code contributors</h3><ol id="merged-board" class="leader"></ol></div><div><h3>Review contributors</h3><ol id="reviewed-board" class="leader"></ol></div></div>
+</section>
+<section class="section" id="achievement-catalog">
+ <div class="section-heading"><div><h2>Achievements.</h2></div><p>Every badge reflects public GitHub activity and transparent criteria.</p></div>
+ <div id="achievement-rules" class="achievement-grid"></div>
+</section>
+<section class="section history" id="history">
+ <div class="section-heading"><div><div class="eyebrow">The community over time</div><h2>Past editions.</h2></div><p>New contributors, leading contributors, and annual milestones.</p></div><div id="history-list"></div>
+ <details class="method"><summary>How we count contributions</summary><p id="method-text"></p><p>Rankings measure specific activity counts, not code quality or overall contribution value. Bots and self-reviews are excluded. A review counts once per person and PR. Newcomers are identified by their first observed merged PR in the configured repositories.</p><p>Personal card data is available for the current edition only. The archive retains the annual cohort, top 20 code and review contributors, and totals.</p></details>
+</section>
+</main>
+<footer><span>Independent community yearbook · Not an official CNCF or Kubeflow publication.</span><a href="https://www.kubeflow.org/">Kubeflow website ↗</a><a href="https://www.cncf.io/projects/kubeflow/">CNCF project ↗</a></footer>
+</body></html>

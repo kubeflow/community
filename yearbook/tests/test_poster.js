@@ -1,0 +1,13 @@
+const assert=require("node:assert/strict");
+global.window={};
+require("../site/poster.js");
+const {profileMode}=window.YearbookPoster;
+assert.equal(profileMode({newcomer:true,badges:["Pillar of Kubeflow"]}),"journey");
+assert.equal(profileMode({newcomer:false,badges:["Review Champion"]}),"impact");
+assert.equal(profileMode({newcomer:false,ranks:{merged:{population:20,top_percent:10}}}),"impact");
+assert.equal(profileMode({newcomer:false,ranks:{reviewed:{population:9,top_percent:1}}}),"community");
+assert.equal(profileMode({newcomer:false,badges:["Knowledge Keeper"]}),"community");
+assert.equal(profileMode({newcomer:false,badges:["Open Source Explorer"]}),"community");
+assert.equal(profileMode({newcomer:false,ranks:{merged:{population:100,top_percent:11}}}),"community");
+assert.equal(profileMode({newcomer:false,ranks:{merged:{population:100,top_percent:20}},badges:["Community Mentor"]}),"impact");
+console.log("Eight automatic card selection cases passed");
