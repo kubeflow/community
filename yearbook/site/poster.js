@@ -64,16 +64,19 @@ function localImage(file){
  return artCache.get(file);
 }
 function artwork(mode){return localImage(mode==="journey"?"journey.jpg":"impact.jpg")}
-async function draw(canvas,r,meta,community,stillCurrent=()=>true,people=[],artOverride,rules=[]){
+async function draw(canvas,r,meta,community,stillCurrent=()=>true,people=[],artOverride,rules=[],logoOverride){
  const mode=profileMode(r),p=colors[mode],journey=mode==="journey",impact=mode==="impact",collabs=(r.collaborators||[]).slice(0,4);
  const byLogin=new Map((Array.isArray(people)?people:[]).map(v=>[v.login.toLowerCase(),v]));
- const [art,head,...faces]=await Promise.all([artOverride===undefined?artwork(mode):Promise.resolve(artOverride),img(r.avatar),...collabs.map(v=>img(byLogin.get(v.login.toLowerCase())?.avatar))]);
+ const [art,logo,head,...faces]=await Promise.all([artOverride===undefined?artwork(mode):Promise.resolve(artOverride),logoOverride===undefined?localImage("kubeflow-horizontal-white.svg"):Promise.resolve(logoOverride),img(r.avatar),...collabs.map(v=>img(byLogin.get(v.login.toLowerCase())?.avatar))]);
  if(!stillCurrent())return false;canvas.width=W;canvas.height=H;const c=canvas.getContext("2d");topology(c,p,art);
  // Header/profile
- // Text wordmark placeholder: the Kubeflow logo needs Linux Foundation trademark approval.
+ // Official Kubeflow logo (CNCF artwork), white variant for the dark card. Falls back to a text wordmark if it can't load.
  const brandX=58;
- txt(c,"kubeflow",brandX,65,{size:44,weight:"bold",color:p.ink});const wm=c.measureText("kubeflow").width;txt(c,"YEARBOOK",brandX+wm+16,64,{size:27,weight:"bold",color:p.accent});
- txt(c,"A CNCF Project",brandX,92,{size:20,weight:"bold",color:p.muted});
+ if(logo){c.drawImage(logo,44,8,190,95);}
+ else{txt(c,"kubeflow",brandX,65,{size:44,weight:"bold",color:p.ink})}
+ const lx=logo?250:brandX+c.measureText("kubeflow").width+16;
+ txt(c,"YEARBOOK",lx,60,{size:30,weight:"bold",color:p.accent});
+ txt(c,"A CNCF Graduated Project",logo?250:brandX,90,{size:20,weight:"bold",color:p.muted});
  txt(c,String(meta.year),1020,83,{size:56,weight:"bold",color:p.ink,align:"right"});
  line(c,58,107,1022,107,p.line,1.5);
  avatar(c,head,r.login,119,187,53,p);fit(c,r.name||r.login,196,180,820,{size:51,weight:"bold",color:p.ink});fit(c,"@"+r.login,198,217,800,{size:30,color:p.muted});

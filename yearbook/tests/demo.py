@@ -7,8 +7,7 @@ sys.path.insert(0, str(ROOT / "collector"))
 from achievements import award, catalog
 
 year = datetime.now(timezone.utc).year
-REPOS = ["kubeflow/pipelines", "kubeflow/trainer", "kubeflow/katib", "kubeflow/community-distribution", "kubeflow/notebooks",
-         "kubeflow/hub", "kubeflow/spark-operator", "kubeflow/sdk", "kubeflow/website", "kubeflow/community", "kubeflow/kubeflow"]
+REPOS = json.loads((ROOT / "collector/config.json").read_text())["repositories"]
 
 
 def profile(login, name, new, merged, reviewed, weeks, collab, areas, ranked=False, first=None):

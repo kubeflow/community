@@ -23,20 +23,37 @@
 <script defer src="poster.js"></script><script defer src="share.js?v=859c7927e585"></script><script defer src="app.js?v=cbb1f0a132cf"></script>
 </head>
 <body>
-<header class="mast"><a class="brand" href="#top"><span class="wordmark">kubeflow</span><span class="brand-sub">Yearbook</span></a><nav aria-label="Page sections"><a href="#community">Community</a><a href="#recognition">Hall of fame</a><a href="#history">Past editions</a><a href="https://www.kubeflow.org/" rel="noopener">Kubeflow website ↗</a></nav></header>
+<header class="mast"><a class="brand" href="#top"><img class="brand-logo" src="assets/kubeflow-horizontal.svg" alt="Kubeflow"><span class="brand-sub">Yearbook</span></a><nav aria-label="Page sections"><a href="#principles">Principles</a><a href="#community">Community</a><a href="#recognition">Hall of fame</a><a href="#history">Past editions</a><a href="https://www.kubeflow.org/" rel="noopener">Kubeflow website ↗</a></nav></header>
 <main id="top">
 <section class="hero">
  <div class="hero-content">
+  <a class="pill" href="https://www.cncf.io/projects/kubeflow/" rel="noopener">🎉 Kubeflow is now a CNCF graduated project</a>
   <div class="edition" id="edition">Kubeflow community · annual edition</div>
-  <h1><span id="hero-year">Your year</span><br><em>built together.</em></h1>
-  <p class="project-affiliation"><a href="https://www.cncf.io/projects/kubeflow/" rel="noopener">A CNCF Project</a></p><p class="intro">Behind every line of code is a person. Discover what you built, who you met, and the difference you made.</p>
+  <h1><span id="hero-year">Your year</span>,<br><em>community built.</em></h1>
+  <p class="tagline">Open Source. Battle-Tested. Community Built.</p>
+  <p class="intro">Kubeflow’s mission is to bridge the Data, AI, and Cloud Native ecosystems. Find your place in this year’s story: what you shipped, who you worked with, and the difference you made.</p>
   <form id="lookup"><label for="handle">Your GitHub handle</label><div class="input-row"><div class="handle-wrap"><span aria-hidden="true">@</span><input id="handle" placeholder="octocat" autocomplete="off" spellcheck="false" required></div><button class="primary" type="submit" id="unwrap">Unwrap my year <span>↗</span></button></div></form>
   <p id="lookup-status" class="status" role="status">Loading the edition…</p>
  </div>
- <div class="hero-art" aria-label="An abstract illustration of contributions connecting into a shared architecture">
-  <div class="orbit orbit-1"></div><div class="orbit orbit-2"></div><div class="orbit orbit-3"></div>
-  <div class="art-paper"><span>THE OPEN AI PLATFORM YEARBOOK</span><span class="art-stamp wordmark" aria-label="Kubeflow">kubeflow</span><strong>Every<br>contributor<br><i>belongs.</i></strong><div class="art-footer"><span>KUBEFLOW COMMUNITY</span><span>01 — ∞</span></div></div>
-  <div class="art-star">✳</div>
+ <div class="hero-art" aria-label="The Kubeflow stack: modular projects for data and AI workloads on Kubernetes">
+  <div class="stack-title">The Kubernetes-native stack for data &amp; AI</div>
+  <ul class="stack">
+   <li style="--i:0"><b>Pipelines</b><span>Build and deploy portable, scalable ML workflows.</span></li>
+   <li style="--i:1"><b>Trainer</b><span>Distributed AI training and LLM fine-tuning.</span></li>
+   <li style="--i:2"><b>Notebooks</b><span>Interactive development environments for AI, ML and data.</span></li>
+   <li style="--i:3"><b>Hub</b><span>One pane of glass for models, versions and artifact metadata.</span></li>
+   <li style="--i:4"><b>Spark Operator</b><span>Run Spark applications as idiomatically as any workload.</span></li>
+   <li style="--i:5"><b>Dashboard</b><span>The hub connecting Kubeflow’s web interfaces.</span></li>
+  </ul>
+ </div>
+</section>
+<section class="section principles" id="principles">
+ <div class="section-heading"><div><div class="eyebrow">What we build together</div><h2>Four principles.</h2></div><p>The Kubeflow community and subprojects embrace these, one pull request at a time.</p></div>
+ <div class="principle-grid">
+  <div><span>01</span><p>Run workloads at any scale without becoming a Kubernetes expert.</p></div>
+  <div><span>02</span><p>Use the same code on a local laptop, on-premises, or in any cloud.</p></div>
+  <div><span>03</span><p>Manage hyperscale training jobs and high-throughput AI agents.</p></div>
+  <div><span>04</span><p>Mix and match tools across the AI lifecycle.</p></div>
  </div>
 </section>
 <section class="result section" id="result" hidden aria-labelledby="result-title">
@@ -61,5 +78,5 @@
  <details class="method"><summary>How we count contributions</summary><p id="method-text"></p><p>Rankings measure specific activity counts, not code quality or overall contribution value. Bots and self-reviews are excluded. A review counts once per person and PR. Newcomers are identified by their first observed merged PR in the configured repositories.</p><p>Personal card data is available for the current edition only. The archive retains the annual cohort, top 20 code and review contributors, and totals.</p></details>
 </section>
 </main>
-<footer><span>Independent community yearbook · Not an official CNCF or Kubeflow publication.</span><a href="https://www.kubeflow.org/">Kubeflow website ↗</a><a href="https://www.cncf.io/projects/kubeflow/">CNCF project ↗</a></footer>
+<footer><span>Independent community yearbook · Not an official CNCF or Kubeflow publication. The Linux Foundation® has registered trademarks; Kubeflow and its logo are used here for community recognition.</span><a href="https://www.kubeflow.org/">Kubeflow website ↗</a><a href="https://www.cncf.io/projects/kubeflow/">CNCF project ↗</a></footer>
 </body></html>

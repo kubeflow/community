@@ -93,7 +93,7 @@ class TestComponents(unittest.TestCase):
         self.assertEqual(self.areas("kubeflow/trainer", "docs/x.md"), ["Docs"])  # purely peripheral: no default area
         self.assertEqual(self.areas("kubeflow/community-distribution", "apps/pipeline/upstream/base/kustomization.yaml"),
                          ["Manifests", "Pipelines"])
-        self.assertEqual(self.areas("kubeflow/katib", ".github/workflows/ci.yaml"), ["Infra/CI"])
+        self.assertEqual(self.areas("kubeflow/arena", ".github/workflows/ci.yaml"), ["Infra/CI"])
         self.assertEqual(self.areas("kubeflow/kubeflow", "components/notebook-controller/main.go"), ["Notebooks"])
         self.assertEqual(self.areas("kubeflow/kubeflow", "README.rst"), ["Other contributions"])
         self.assertEqual(self.areas("kubeflow/hub", "clients/python/src/model_registry/x.py"), ["Model Registry"])
@@ -101,13 +101,15 @@ class TestComponents(unittest.TestCase):
         self.assertEqual(self.areas("kubeflow/spark-operator", "charts/spark-operator-chart/values.yaml"), ["Manifests", "Spark Operator"])
 
     def test_exclusive_repos(self):
+        self.assertEqual(self.areas("kubeflow/mcp-server", "src/server.py"), ["Agents & Integrations"])
+        self.assertEqual(self.areas("kubeflow/blog", "x.md"), ["Docs"])
         self.assertEqual(self.areas("kubeflow/website", "content/en/docs/x.md", "layouts/a.html"), ["Docs"])
         self.assertEqual(self.areas("kubeflow/community", "OWNERS"), ["Community"])
 
-    def test_all_twelve_areas_defined(self):
+    def test_all_areas_defined(self):
         self.assertEqual(set(CONFIG["components"]) | set(CONFIG["repo_areas"].values()) | set(CONFIG["repo_exclusive"].values()),
                          {"Pipelines", "Trainer", "Katib", "Notebooks", "Model Registry", "Spark Operator", "Manifests",
-                          "SDK", "Docs", "Infra/CI", "Community", "Tests"})
+                          "SDK", "Docs", "Infra/CI", "Community", "Tests", "Dashboard", "Agents & Integrations"})
 
 
 class TestOptoutFile(unittest.TestCase):

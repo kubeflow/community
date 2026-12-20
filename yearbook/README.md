@@ -20,7 +20,7 @@ Open <http://localhost:8080/?user=new-contributor> (newcomer) or <http://localho
 
 | Path | What |
 |---|---|
-| `collector/config.json` | **Edit here**: repo list, area regexes, bot list |
+| `collector/config.json` | **Edit here**: repo list (22 repos), area regexes, bot list |
 | `collector/collect.py` | Yearly collector (current-year activity only) |
 | `collector/backfill_cohort.py` | One-off: builds `data/cohort.json` |
 | `data/cohort.json` | login → first merged-PR date before the year (newcomer detection) |
@@ -47,9 +47,9 @@ GH_TOKEN=... make -C yearbook collect YEAR=2026    # writes site/data/ (gitignor
 
 Add your GitHub login on its own line to `data/optout.txt` and open a PR (or ask a maintainer). Opted-out people are excluded from profiles, boards, cards, collaborator lists and newcomer credit, and are filtered out of archived history when the site is built. Bots are excluded via `bots` in `collector/config.json`.
 
-## Logo
+## Logo and trademarks
 
-No Kubeflow logo is included; the site and poster use a text wordmark placeholder. Using the logo requires Linux Foundation trademark approval; once granted, add it under `site/assets/` and draw it in `site/poster.js` and `site/index.html`.
+The site, poster and link-preview image use the official Kubeflow logo from [CNCF artwork](https://github.com/cncf/artwork/tree/main/projects/kubeflow) (`site/assets/kubeflow-*.svg`), added for local review at the maintainers' request. **Before publishing, get Linux Foundation trademark approval** (or swap in a text wordmark: `poster.js` already falls back to one if the logo fails to load).
 
 ## Achievements
 

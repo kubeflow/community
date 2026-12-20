@@ -7,5 +7,7 @@ also licensed under Apache-2.0. The collector, static site, poster renderer,
 sharing helpers, achievement rules, tests and artwork (site/assets/journey.jpg,
 impact.jpg) were copied and adapted; changes are described in docs/implementation.md.
 
-"Kubeflow" and its logo are trademarks of The Linux Foundation. No Kubeflow logo is
-included; a text wordmark is used as a placeholder.
+"Kubeflow" and its logo are trademarks of The Linux Foundation. The logo files in
+site/assets/kubeflow-*.svg come from https://github.com/cncf/artwork and require
+Linux Foundation trademark approval before public use.
+Copy on the landing page is adapted from https://www.kubeflow.org/.
