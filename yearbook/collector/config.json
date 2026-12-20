@@ -1,5 +1,5 @@
 {
-  "_comment": "Edit this file to change scope. Repo list supplied by the maintainers 2026-12-20 (all verified non-archived). Katib is deliberately absent (deprecated subproject) but its Katib path regex stays for cross-repo changes.",
+  "_comment": "Edit this file to change scope. Covers every non-archived, non-fork repo in the kubeflow org as of 2026-12-20 (verified via the GitHub API).",
   "repositories": [
     "kubeflow/pipelines",
     "kubeflow/mcp-server",
@@ -22,7 +22,11 @@
     "kubeflow/semantic-operator",
     "kubeflow/mlflow-integration",
     "kubeflow/kubeflow",
-    "kubeflow/examples"
+    "kubeflow/examples",
+    "kubeflow/katib",
+    "kubeflow/testing",
+    "kubeflow/internal-acls",
+    "kubeflow/.project"
   ],
   "repo_areas": {
     "kubeflow/pipelines": "Pipelines",
@@ -41,13 +45,17 @@
     "kubeflow/mcp-apache-spark-history-server": "Agents & Integrations",
     "kubeflow/docs-agent": "Agents & Integrations",
     "kubeflow/semantic-operator": "Agents & Integrations",
-    "kubeflow/mlflow-integration": "Agents & Integrations"
+    "kubeflow/mlflow-integration": "Agents & Integrations",
+    "kubeflow/katib": "Katib"
   },
   "repo_exclusive": {
     "kubeflow/website": "Docs",
     "kubeflow/blog": "Docs",
     "kubeflow/examples": "Docs",
-    "kubeflow/community": "Community"
+    "kubeflow/community": "Community",
+    "kubeflow/testing": "Tests",
+    "kubeflow/internal-acls": "Community",
+    "kubeflow/.project": "Community"
   },
   "peripheral_areas": [
     "Docs",
@@ -58,6 +66,7 @@
   "core_areas": [
     "Pipelines",
     "Trainer",
+    "Katib",
     "Notebooks",
     "Model Registry",
     "Spark Operator",

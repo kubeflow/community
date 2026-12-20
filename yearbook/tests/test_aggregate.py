@@ -100,6 +100,11 @@ class TestComponents(unittest.TestCase):
         self.assertEqual(self.areas("kubeflow/sdk", "kubeflow/trainer/api.py"), ["SDK", "Trainer"])
         self.assertEqual(self.areas("kubeflow/spark-operator", "charts/spark-operator-chart/values.yaml"), ["Manifests", "Spark Operator"])
 
+    def test_new_org_repos(self):
+        self.assertEqual(self.areas("kubeflow/katib", "pkg/controller/x.go"), ["Katib"])
+        self.assertEqual(self.areas("kubeflow/testing", "py/x.py"), ["Tests"])
+        self.assertEqual(self.areas("kubeflow/.project", "OWNERS"), ["Community"])
+
     def test_exclusive_repos(self):
         self.assertEqual(self.areas("kubeflow/mcp-server", "src/server.py"), ["Agents & Integrations"])
         self.assertEqual(self.areas("kubeflow/blog", "x.md"), ["Docs"])

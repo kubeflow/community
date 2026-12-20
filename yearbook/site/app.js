@@ -45,7 +45,7 @@ function showEdition(){
  $("#achievement-rules").replaceChildren(...(data.achievement_rules||[]).map(v=>{const item=el("div",undefined,"achievement-rule");item.append(el("strong",v.icon+" "+v.name),el("p",v.rule));return item}));
  $("#hero-year").textContent=String(m.year);$("#edition").textContent="Kubeflow community · "+m.year+" edition"+(m.demo?" · DEMO":"");document.title="Kubeflow Yearbook "+m.year;
  $("#scope").textContent=m.repositories.length+" repositories · "+m.from.slice(0,10)+" to "+m.as_of.slice(0,10)+" UTC"+"";
- $("#class-title").textContent="Class of "+m.year;
+ $("#class-title").textContent="Class of "+m.year;$("#repo-list").replaceChildren(...m.repositories.map(r=>{const li=el("li"),a=el("a",r);a.href="https://github.com/"+r;a.rel="noopener";li.append(a);return li}));
  const nums=$("#numbers");nums.replaceChildren();for(const [n,l] of [[c.contributors,"Active contributors"],[c.newcomers,"First-time PR authors"],[c.merged,"Merged PRs"],[c.reviewed,"Reviewer–PR count"]]){
   const d=el("div",undefined,"num");d.append(el("strong",fmt(n)),el("span",l));nums.append(d)}
  const nc=$("#newcomers");const all=data.people.filter(p=>p.newcomer).sort((a,b)=>a.first.date.localeCompare(b.first.date));nc.replaceChildren(...all.map(personButton));if(!all.length)nc.append(el("p","No new merged-PR authors in this edition."));

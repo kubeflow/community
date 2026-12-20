@@ -2,7 +2,7 @@
 
 Every contribution counts. A static site where contributors look up their GitHub handle and get a personal poster (PNG, generated in the browser) with achievements and collaborators, plus community totals and top-20 boards.
 
-Adapted from the [KServe Yearbook](https://github.com/kserve/yearbook) (Apache-2.0, see [NOTICE](NOTICE)). Independent community project; not an official CNCF or Kubeflow publication.
+Inspired by the [KServe Yearbook](https://github.com/kserve/yearbook), and adapted from its Apache-2.0 code (see [NOTICE](NOTICE)). Thank you to the KServe community for building it and sharing it. Independent community project; not an official CNCF or Kubeflow publication.
 
 ## Try it locally
 
@@ -20,7 +20,7 @@ Open <http://localhost:8080/?user=new-contributor> (newcomer) or <http://localho
 
 | Path | What |
 |---|---|
-| `collector/config.json` | **Edit here**: repo list (22 repos), area regexes, bot list |
+| `collector/config.json` | **Edit here**: repo list (every active org repo), area regexes, bot list |
 | `collector/collect.py` | Yearly collector (current-year activity only) |
 | `collector/backfill_cohort.py` | One-off: builds `data/cohort.json` |
 | `data/cohort.json` | login → first merged-PR date before the year (newcomer detection) |

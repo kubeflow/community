@@ -51,3 +51,8 @@ footer{background:#071a4a;line-height:1.5}
 .hero h1{font-size:clamp(46px,5.6vw,92px)}
 .hero h1 em{font-weight:800}
 @media(max-width:800px){.brand-logo{height:60px;margin:-10px 0}}
+
+footer{flex-wrap:wrap}
+footer .credit{flex-basis:100%;color:#fff;font-size:14px}
+footer a{color:#a1c3ff}
+.repo-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 20px;padding:0;margin:14px 0 0;font-size:14px}
