@@ -1,0 +1,5 @@
+approvers:
+  - tarekabouzeid
+  # Placeholders: add real Kubeflow maintainers before merging.
+  - REPLACE-ME-approver-2
+  - REPLACE-ME-approver-3

@@ -1,0 +1,51 @@
+{
+  "_comment": "Edit this file to change scope. Repos are verified non-archived as of 2026-12-20; manifests and model-registry were renamed upstream (redirects exist, canonical names are used here).",
+  "repositories": [
+    "kubeflow/pipelines",
+    "kubeflow/trainer",
+    "kubeflow/katib",
+    "kubeflow/community-distribution",
+    "kubeflow/notebooks",
+    "kubeflow/hub",
+    "kubeflow/spark-operator",
+    "kubeflow/sdk",
+    "kubeflow/website",
+    "kubeflow/community",
+    "kubeflow/kubeflow"
+  ],
+  "repo_areas": {
+    "kubeflow/pipelines": "Pipelines",
+    "kubeflow/trainer": "Trainer",
+    "kubeflow/katib": "Katib",
+    "kubeflow/notebooks": "Notebooks",
+    "kubeflow/hub": "Model Registry",
+    "kubeflow/spark-operator": "Spark Operator",
+    "kubeflow/community-distribution": "Manifests",
+    "kubeflow/sdk": "SDK"
+  },
+  "repo_exclusive": {
+    "kubeflow/website": "Docs",
+    "kubeflow/community": "Community"
+  },
+  "peripheral_areas": ["Docs", "Tests", "Infra/CI", "Community"],
+  "core_areas": ["Pipelines", "Trainer", "Katib", "Notebooks", "Model Registry", "Spark Operator"],
+  "bots": [
+    "google-oss-prow", "google-oss-robot", "k8s-ci-robot", "github-actions", "dependabot",
+    "renovate", "kubeflow-bot", "copilot", "copilot-swe-agent", "coderabbitai", "codecov",
+    "*[bot]"
+  ],
+  "components": {
+    "Pipelines": ["(?i)(^|/)(pipelines?|kfp|kubeflow-pipelines|argo|mlmd)(/|-|_|$)|ml-pipeline"],
+    "Trainer": ["(?i)trainer|trainjob|trainingruntime|training-operator|pytorchjob|tfjob|mpijob|xgboostjob|paddlejob|jaxjob"],
+    "Katib": ["(?i)katib|hyperparameter|early-?stopping|(^|/)suggestion(/|$)"],
+    "Notebooks": ["(?i)notebook|jupyter|workbench|tensorboard|rstudio|codeserver|code-server|volumes-web-app"],
+    "Model Registry": ["(?i)model[-_]?registry|(^|/)catalog(/|$)"],
+    "Spark Operator": ["(?i)spark"],
+    "Manifests": ["(?i)(^|/)(manifests|kustomize|overlays|charts|helm)(/|$)|kustomization\\.ya?ml"],
+    "SDK": ["(?i)(^|/)sdk(/|$)|^python/|(^|/)(setup\\.py|pyproject\\.toml)$"],
+    "Docs": ["(?i)(^|/)(docs?|examples?|content|website)(/|$)|\\.mdx?$"],
+    "Infra/CI": ["(?i)^\\.github/|(^|/)(hack|ci|scripts|\\.prow)(/|$)|dockerfile|makefile|renovate|dependabot|\\.pre-commit"],
+    "Community": ["(?i)(^|/)(OWNERS|OWNERS_ALIASES|MAINTAINERS|ADOPTERS|CODE_OF_CONDUCT|GOVERNANCE|CONTRIBUTING)(\\.md)?$|community-membership|(^|/)(proposals|kep)(/|$)"],
+    "Tests": ["(?i)(^|/)(test|tests|e2e|testing|integration)(/|$)|_test\\.go$|(^|/)test_.*\\.py$|\\.(test|spec)\\.[jt]sx?$"]
+  }
+}
