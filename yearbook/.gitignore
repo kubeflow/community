@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+build/
+site/data/
+.env
+data/cohort.json

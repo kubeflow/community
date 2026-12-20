@@ -1,0 +1,1 @@
+# One GitHub login per line (case-insensitive, optional leading @). Lines starting with # are ignored.

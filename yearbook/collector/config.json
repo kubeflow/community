@@ -1,0 +1,130 @@
+{
+  "_comment": "Edit this file to change scope. Covers every non-archived, non-fork repo in the kubeflow org as of 2026-12-20 (verified via the GitHub API).",
+  "repositories": [
+    "kubeflow/pipelines",
+    "kubeflow/mcp-server",
+    "kubeflow/sdk",
+    "kubeflow/spark-operator",
+    "kubeflow/kale",
+    "kubeflow/notebooks",
+    "kubeflow/mcp-apache-spark-history-server",
+    "kubeflow/community-distribution",
+    "kubeflow/dashboard",
+    "kubeflow/trainer",
+    "kubeflow/hub",
+    "kubeflow/docs-agent",
+    "kubeflow/website",
+    "kubeflow/mpi-operator",
+    "kubeflow/arena",
+    "kubeflow/pipelines-components",
+    "kubeflow/community",
+    "kubeflow/blog",
+    "kubeflow/semantic-operator",
+    "kubeflow/mlflow-integration",
+    "kubeflow/kubeflow",
+    "kubeflow/examples",
+    "kubeflow/katib",
+    "kubeflow/testing",
+    "kubeflow/internal-acls",
+    "kubeflow/.project"
+  ],
+  "repo_areas": {
+    "kubeflow/pipelines": "Pipelines",
+    "kubeflow/pipelines-components": "Pipelines",
+    "kubeflow/kale": "Pipelines",
+    "kubeflow/trainer": "Trainer",
+    "kubeflow/mpi-operator": "Trainer",
+    "kubeflow/arena": "Trainer",
+    "kubeflow/notebooks": "Notebooks",
+    "kubeflow/hub": "Model Registry",
+    "kubeflow/spark-operator": "Spark Operator",
+    "kubeflow/community-distribution": "Manifests",
+    "kubeflow/sdk": "SDK",
+    "kubeflow/dashboard": "Dashboard",
+    "kubeflow/mcp-server": "Agents & Integrations",
+    "kubeflow/mcp-apache-spark-history-server": "Agents & Integrations",
+    "kubeflow/docs-agent": "Agents & Integrations",
+    "kubeflow/semantic-operator": "Agents & Integrations",
+    "kubeflow/mlflow-integration": "Agents & Integrations",
+    "kubeflow/katib": "Katib"
+  },
+  "repo_exclusive": {
+    "kubeflow/website": "Docs",
+    "kubeflow/blog": "Docs",
+    "kubeflow/examples": "Docs",
+    "kubeflow/community": "Community",
+    "kubeflow/testing": "Tests",
+    "kubeflow/internal-acls": "Community",
+    "kubeflow/.project": "Community"
+  },
+  "peripheral_areas": [
+    "Docs",
+    "Tests",
+    "Infra/CI",
+    "Community"
+  ],
+  "core_areas": [
+    "Pipelines",
+    "Trainer",
+    "Katib",
+    "Notebooks",
+    "Model Registry",
+    "Spark Operator",
+    "Dashboard"
+  ],
+  "bots": [
+    "google-oss-prow",
+    "google-oss-robot",
+    "k8s-ci-robot",
+    "github-actions",
+    "dependabot",
+    "renovate",
+    "kubeflow-bot",
+    "copilot",
+    "copilot-swe-agent",
+    "coderabbitai",
+    "codecov",
+    "*[bot]"
+  ],
+  "components": {
+    "Pipelines": [
+      "(?i)(^|/)(pipelines?|kfp|kubeflow-pipelines|argo|mlmd)(/|-|_|$)|ml-pipeline"
+    ],
+    "Trainer": [
+      "(?i)trainer|trainjob|trainingruntime|training-operator|pytorchjob|tfjob|mpijob|xgboostjob|paddlejob|jaxjob"
+    ],
+    "Katib": [
+      "(?i)katib|hyperparameter|early-?stopping|(^|/)suggestion(/|$)"
+    ],
+    "Notebooks": [
+      "(?i)notebook|jupyter|workbench|tensorboard|rstudio|codeserver|code-server|volumes-web-app"
+    ],
+    "Model Registry": [
+      "(?i)model[-_]?registry|(^|/)catalog(/|$)"
+    ],
+    "Spark Operator": [
+      "(?i)spark"
+    ],
+    "Manifests": [
+      "(?i)(^|/)(manifests|kustomize|overlays|charts|helm)(/|$)|kustomization\\.ya?ml"
+    ],
+    "SDK": [
+      "(?i)(^|/)sdk(/|$)|^python/|(^|/)(setup\\.py|pyproject\\.toml)$"
+    ],
+    "Docs": [
+      "(?i)(^|/)(docs?|examples?|content|website)(/|$)|\\.mdx?$"
+    ],
+    "Infra/CI": [
+      "(?i)^\\.github/|(^|/)(hack|ci|scripts|\\.prow)(/|$)|dockerfile|makefile|renovate|dependabot|\\.pre-commit"
+    ],
+    "Community": [
+      "(?i)(^|/)(OWNERS|OWNERS_ALIASES|MAINTAINERS|ADOPTERS|CODE_OF_CONDUCT|GOVERNANCE|CONTRIBUTING)(\\.md)?$|community-membership|(^|/)(proposals|kep)(/|$)"
+    ],
+    "Tests": [
+      "(?i)(^|/)(test|tests|e2e|testing|integration)(/|$)|_test\\.go$|(^|/)test_.*\\.py$|\\.(test|spec)\\.[jt]sx?$"
+    ],
+    "Dashboard": [
+      "(?i)(^|/)(dashboard|centraldashboard|central-dashboard)(/|-|$)"
+    ]
+  }
+}
