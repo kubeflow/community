@@ -63,9 +63,11 @@ def fetch_repo(api, repo, start, end, is_current):
 
 
 def load_cohort(path, start):
+    if not Path(path).exists():
+        raise SystemExit(f"{path} not found; run `make backfill` first (it is git-ignored, never committed).")
     c = json.loads(Path(path).read_text(encoding="utf-8"))
     if not c["logins"]:
-        raise SystemExit(f"{path} is empty; run collector/backfill_cohort.py once and commit the result.")
+        raise SystemExit(f"{path} is empty; run `make backfill`.")
     if c["before"] < start[:10]:
         raise SystemExit(f"{path} only covers merges before {c['before']}; rerun collector/backfill_cohort.py "
                          f"--before {start[:10]} or newcomers would be wrong.")

@@ -50,6 +50,12 @@ jobs:
           REQUESTED_YEAR: ${{ inputs.year }}
         run: |
           python3 yearbook/collector/publish_window.py
+      - name: Build newcomer cohort (not stored in git)
+        if: steps.window.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YEAR: ${{ steps.window.outputs.year }}
+        run: make -C yearbook backfill YEAR="$YEAR"
       - name: Collect
         if: steps.window.outputs.publish == 'true'
         env:

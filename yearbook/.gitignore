@@ -3,3 +3,4 @@ __pycache__/
 build/
 site/data/
 .env
+data/cohort.json

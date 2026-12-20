@@ -23,7 +23,7 @@ Open <http://localhost:8080/?user=new-contributor> (newcomer) or <http://localho
 | `collector/config.json` | **Edit here**: repo list (every active org repo), area regexes, bot list |
 | `collector/collect.py` | Yearly collector (current-year activity only) |
 | `collector/backfill_cohort.py` | One-off: builds `data/cohort.json` |
-| `data/cohort.json` | login → first merged-PR date before the year (newcomer detection) |
+| `data/cohort.json` | (git-ignored, generated) login → first merged-PR date before the year (newcomer detection) |
 | `data/optout.txt` | Opt-out list |
 | `data/history/YYYY.json` | Minimal per-year archive (cohort, top-20 boards, totals) |
 | `site/` | Static site, no frontend deps |
@@ -33,7 +33,7 @@ Open <http://localhost:8080/?user=new-contributor> (newcomer) or <http://localho
 Needs a GitHub token (`GH_TOKEN`) with public read access.
 
 ```sh
-GH_TOKEN=... make -C yearbook backfill YEAR=2026   # once per year, before the edition; commit data/cohort.json
+GH_TOKEN=... make -C yearbook backfill YEAR=2026   # writes data/cohort.json, which is git-ignored and never committed (CI rebuilds it)
 GH_TOKEN=... make -C yearbook collect YEAR=2026    # writes site/data/ (gitignored) and build/history/2026.json
 ```
 
