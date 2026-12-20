@@ -54,3 +54,7 @@ The site, poster and link-preview image use the official Kubeflow logo from [CNC
 ## Achievements
 
 Public, deterministic rules live in `collector/achievements.py` and are shown on the site.
+
+## Acknowledgements
+
+Thank you to the **KServe community** and the authors of the [KServe Yearbook](https://github.com/kserve/yearbook). This project is inspired by their yearbook and started from their open-source code (Apache-2.0): the collector, the static site, the in-browser poster renderer, the sharing helpers, the deterministic achievement rules and the test setup. We are grateful they built it and shared it. See [NOTICE](NOTICE) for the license attribution and [docs/implementation.md](docs/implementation.md) for what we changed.
