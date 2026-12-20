@@ -1,0 +1,100 @@
+name: Yearbook
+on:
+  schedule:
+    # Mondays in December, 12:00 UTC (weekly, not daily).
+    - cron: '0 12 * 12 1'
+  workflow_dispatch:
+    inputs:
+      year:
+        description: 'Edition year to collect and publish (required), e.g. 2026'
+        required: true
+        type: string
+  push:
+    paths: ['yearbook/**', '.github/workflows/yearbook.yml']
+  pull_request:
+    paths: ['yearbook/**', '.github/workflows/yearbook.yml']
+
+permissions: {}
+
+concurrency:
+  group: yearbook-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - run: make -C yearbook test
+
+  build:
+    # Only scheduled (December) and manual runs collect and publish.
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Decide year
+        id: window
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REQUESTED_YEAR: ${{ inputs.year }}
+        run: |
+          python3 yearbook/collector/publish_window.py
+      - name: Collect
+        if: steps.window.outputs.publish == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YEAR: ${{ steps.window.outputs.year }}
+        run: make -C yearbook collect YEAR="$YEAR" OUT=site/data HISTORY=data/history
+      - name: Assemble site
+        if: steps.window.outputs.publish == 'true'
+        env:
+          YEAR: ${{ steps.window.outputs.year }}
+        run: |
+          set -euo pipefail
+          cd yearbook
+          python3 - <<'PYTHON'
+          import json, os
+          e = json.load(open("site/data/edition.json"))
+          assert e["people"] and not e["meta"]["demo"] and e["meta"]["year"] == int(os.environ["YEAR"])
+          PYTHON
+          # Committed history (incl. this year's new file) -> site, minus opted-out people.
+          python3 collector/history.py data/history site/data/history data/optout.txt
+          YEARBOOK_PUBLIC_URL='${{ vars.YEARBOOK_PUBLIC_URL }}' GITHUB_REPOSITORY="$GITHUB_REPOSITORY" python3 collector/social_meta.py site/index.html
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
+        if: steps.window.outputs.publish == 'true'
+        with:
+          path: yearbook/site
+      - name: Keep this year's history file for a maintainer to commit
+        if: steps.window.outputs.publish == 'true'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: history-${{ steps.window.outputs.year }}
+          path: yearbook/data/history/${{ steps.window.outputs.year }}.json
+          retention-days: 90
+    outputs:
+      publish: ${{ steps.window.outputs.publish }}
+
+  deploy:
+    needs: build
+    if: needs.build.outputs.publish == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5

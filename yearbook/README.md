@@ -1,0 +1,56 @@
+# Kubeflow Community Yearbook
+
+Every contribution counts. A static site where contributors look up their GitHub handle and get a personal poster (PNG, generated in the browser) with achievements and collaborators, plus community totals and top-20 boards.
+
+Adapted from the [KServe Yearbook](https://github.com/kserve/yearbook) (Apache-2.0, see [NOTICE](NOTICE)). Independent community project; not an official CNCF or Kubeflow publication.
+
+## Try it locally
+
+Needs Python 3.10+ and Node.js. No dependencies.
+
+```sh
+make -C yearbook test
+make -C yearbook demo      # fictional data, labelled DEMO
+make -C yearbook preview   # http://localhost:8080
+```
+
+Open <http://localhost:8080/?user=new-contributor> (newcomer) or <http://localhost:8080/?user=demo-maintainer> (maintainer).
+
+## Layout
+
+| Path | What |
+|---|---|
+| `collector/config.json` | **Edit here**: repo list, area regexes, bot list |
+| `collector/collect.py` | Yearly collector (current-year activity only) |
+| `collector/backfill_cohort.py` | One-off: builds `data/cohort.json` |
+| `data/cohort.json` | login → first merged-PR date before the year (newcomer detection) |
+| `data/optout.txt` | Opt-out list |
+| `data/history/YYYY.json` | Minimal per-year archive (cohort, top-20 boards, totals) |
+| `site/` | Static site, no frontend deps |
+
+## Collecting real data
+
+Needs a GitHub token (`GH_TOKEN`) with public read access.
+
+```sh
+GH_TOKEN=... make -C yearbook backfill YEAR=2026   # once per year, before the edition; commit data/cohort.json
+GH_TOKEN=... make -C yearbook collect YEAR=2026    # writes site/data/ (gitignored) and build/history/2026.json
+```
+
+`collect` only queries activity inside the year; newcomers come from the cohort file. It refuses to run if the cohort is empty or older than the year.
+
+## Publishing
+
+`.github/workflows/yearbook.yml`: tests on changes under `yearbook/**`; collects and deploys **weekly (Mondays) in December**, or via manual **workflow_dispatch with an explicit `year`** for a one-off edition. Nothing is pushed back to the repo: the run uploads `history-YYYY` as an artifact, and a maintainer commits it to `data/history/`. Pages must be enabled by a repo admin (Settings → Pages → Source: GitHub Actions); it is not enabled by this change.
+
+## Opting out
+
+Add your GitHub login on its own line to `data/optout.txt` and open a PR (or ask a maintainer). Opted-out people are excluded from profiles, boards, cards, collaborator lists and newcomer credit, and are filtered out of archived history when the site is built. Bots are excluded via `bots` in `collector/config.json`.
+
+## Logo
+
+No Kubeflow logo is included; the site and poster use a text wordmark placeholder. Using the logo requires Linux Foundation trademark approval; once granted, add it under `site/assets/` and draw it in `site/poster.js` and `site/index.html`.
+
+## Achievements
+
+Public, deterministic rules live in `collector/achievements.py` and are shown on the site.

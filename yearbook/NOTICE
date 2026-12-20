@@ -1,0 +1,11 @@
+Kubeflow Community Yearbook
+Licensed under the Apache License, Version 2.0 (see ../LICENSE).
+
+This directory is derived from the KServe Yearbook
+(https://github.com/kserve/yearbook, Copyright the KServe Authors),
+also licensed under Apache-2.0. The collector, static site, poster renderer,
+sharing helpers, achievement rules, tests and artwork (site/assets/journey.jpg,
+impact.jpg) were copied and adapted; changes are described in docs/implementation.md.
+
+"Kubeflow" and its logo are trademarks of The Linux Foundation. No Kubeflow logo is
+included; a text wordmark is used as a placeholder.
